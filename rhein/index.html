@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>守望莱茵 · 乐团工作室</title><link rel="stylesheet" href="studio.css"></head>
+<body>
+<header><svg viewBox="0 0 40 40" width="40" height="40" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M4 19v7m6-15v20m6-26v30m6-25v20m6-16v12m6-8v4"/><path d="M4 24Q18 20 31 4"/></svg>
+<div class="brand">乐团工作室<small>MILITÄRMUSIK · 1870</small></div>
+<div class="title">守望莱茵 <em>Die Wacht am Rhein</em></div><div class="space"></div><span id="status">正在载入音色</span>
+<button id="history">谱源与编制</button><button id="help" title="使用说明">?</button><button id="files">工程</button><button id="exp" class="primary">导出 ↗</button></header>
+<main>
+<section id="transport">
+<button id="home" title="停止并回到起点">▮◀</button><button id="play" class="primary" aria-label="播放" disabled>▶</button><button id="loop" title="循环播放，可在下方总览拖选范围">⟳</button>
+<div class="time"><b id="now">00:00</b> / <span id="duration"></span></div>
+<label class="bpm"><input type="number" id="tempo" min="60" max="160"> BPM</label>
+<select id="transpose" aria-label="移调"></select>
+<div class="space"></div>
+<select id="mode" aria-label="监听模式"><option value="all">军乐全奏</option><option value="melody">只听旋律</option><option value="back">只听伴奏</option><option value="wood">木管组</option><option value="brass">铜管组</option></select>
+<select id="lead" aria-label="独奏乐器" hidden></select>
+<label class="master">总音量 <input type="range" id="volume" min="0" max="100"></label></section>
+<div class="layout">
+<aside><div class="strip"><strong>声部</strong><span id="count">16</span><div class="space"></div><button id="unmute">恢复全奏</button></div>
+<div id="rack"></div></aside>
+<article>
+<section class="workspace">
+<div class="strip"><button id="viewStage" class="tab on">军乐队席位</button><button id="viewRoll" class="tab">音符编辑</button><div class="space"></div><span id="bar"></span><button id="undo" title="撤销 Ctrl + Z">↶</button><button id="redo" title="重做 Ctrl + Y">↷</button></div>
+<div id="stage"><svg id="hall" viewBox="0 0 960 400" preserveAspectRatio="none"></svg><div id="players"></div><div class="conductor"><div>⌖</div>指 挥</div></div>
+<div id="editor" hidden>
+<div class="strip"><button id="prev">‹</button><span id="range"></span><button id="next">›</button><select id="bars" aria-label="视窗"><option value="1">1 小节</option><option value="2">2 小节</option><option selected value="4">4 小节</option><option value="8">8 小节</option></select>
+<select id="snap" aria-label="网格"><option value="1">1/4</option><option value=".5">1/8</option><option value=".25" selected>1/16</option><option value=".125">1/32</option><option value=".3333333333333333">三连音</option><option value="0">自由</option></select><button id="follow" class="on">跟随</button></div>
+<div id="notes"><canvas id="roll"></canvas></div>
+<div class="strip" id="details"><span id="noteLabel">点击空白添加</span><label>力度 <input id="vel" type="range" min="1" max="100"></label><select id="art" aria-label="演奏法"><option value="long">长音</option><option value="short">短奏</option><option value="accent">重音</option><option value="roll">滚奏</option></select><select id="role" aria-label="声部角色"><option value="lead">主旋律</option><option value="double">加倍</option><option value="back">伴奏</option></select><button id="remove">删除</button></div>
+</div>
+<div class="strip inspector"><button id="listen" title="试听当前乐器"></button><label>音量<input type="range" id="vol" min="0" max="100"><output></output></label><label>声像<input type="range" id="pan" min="-100" max="100"><output></output></label><label>混响<input type="range" id="send" min="0" max="100"><output></output></label></div>
+</section>
+<section id="timeline"><div class="strip"><strong>全曲总览</strong><span id="part"></span><div class="space"></div><span id="hint">点击定位 · 拖选循环</span><button id="cancelLoop" hidden>取消循环</button></div>
+<canvas id="map"></canvas></section>
+</article>
+</div>
+</main>
+<input type="file" id="input" hidden accept=".json">
+<dialog id="modal"><form method="dialog"><button aria-label="关闭">×</button></form><div id="body"></div></dialog>
+<div id="msg" role="status"></div>
+<script src="samples.js"></script><script src="score.js"></script><script src="audio.js"></script><script src="studio.js"></script><script src="edit.js"></script><script src="files.js"></script>
+</body></html>
